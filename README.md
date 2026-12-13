@@ -2,92 +2,166 @@
 
 ## Project Overview
 
-This personal  hardware project documents my hands-on experience disassembling and reassembling my gaming laptop, identifying internal hardware components, and verifying that Windows 11 boots successfully afterward.
+I upgraded my MSI GF63 Thin 10SC laptop from a 256GB Western Digital NVMe SSD to a 1TB PNY CS2340 NVMe SSD. This hands-on project demonstrates hardware identification, laptop disassembly, disk cloning, component replacement, troubleshooting and Windows boot verification. The additional storage supports gaming, applications and IT home labs using Oracle VirtualBox.
 
-The next part of this project I will  upgrade the laptop's SSD storage because the SSD this laptop came is only 256 GB. 
+## System Specifications
 
-## Tools Used
+| Component | Specification |
+|---|---|
+| Laptop | MSI GF63 Thin 10SC |
+| Processor | Intel Core i5-10500H |
+| Memory | 8GB DDR4 |
+| Operating system | Windows 11 Home |
+| Original SSD | Western Digital PC SN530 256GB |
+| Replacement SSD | PNY CS2340 1TB PCIe Gen4 NVMe, M.2 2280 |
+| Cloning software | Acronis True Image OEM |
 
-- Screwdriver
-- Laptop running Windows 11
-- Camera for hardware documentation
+## Tools and Equipment
 
-## Step 1: Prepare the Laptop
+- Precision Phillips screwdriver and plastic pry tool
+- PNY 1TB SSD upgrade kit and USB transfer adapter
+- Acronis True Image OEM
+- Windows Disk Management and File Explorer
 
-1. Power down the laptop.
-2. Disconnect the power adapter.
-3. Position the laptop upside down on a suitable work surface.
-4. Locate the screws securing the bottom cover.
+## Upgrade Procedure
 
-## Step 2: Remove the Bottom Cover
+### Step 1: Original laptop hardware
 
-1. Remove the screws securing the bottom panel.
-2. Carefully separate the bottom cover from the laptop chassis.
-3. Remove the cover to expose the internal hardware.
+Identified the original Western Digital SSD, RAM, battery, cooling assembly and additional storage bay.
 
-![Laptop Bottom Cover Removed](laptop-bottom-cover-removed.jpg)
+![Original laptop hardware](01-original-hardware.jpg)
 
-## Step 3: Identify Internal Components
+### Step 2: Replacement SSD and adapter
 
-After removing the cover, I examined the laptop's internal hardware.
+Selected the PNY CS2340 1TB M.2 NVMe SSD and USB transfer adapter.
 
-Components identified:
+![Replacement SSD and adapter](02-upgrade-kit.jpg)
 
-- RAM (Random Access Memory)
-- M.2 SSD
-- Motherboard
-- Internal battery
-- Cooling fan
-- Copper heat pipes
-- Internal storage bay
+### Step 3: Connect replacement SSD
 
-![Laptop Internal Components](laptop-internal-components.jpg)
+Connected the new SSD using the included USB transfer adapter. The new drive was initially not detected; disk detection was checked before proceeding.
 
-![Laptop Hardware Closeup](laptop-hardware-closeup.jpg)
+![Connect replacement SSD](03-usb-adapter.jpg)
 
-## Step 4: Reassemble the Laptop
+### Step 4: Open Acronis True Image OEM
 
-1. Position the bottom cover back onto the laptop.
-2. Align the cover with the laptop chassis.
-3. Carefully secure the cover.
-4. Reinstall the screws.
+Opened Acronis and used the Clone Disk utility to migrate the existing Windows installation.
 
-The laptop was reassembled without replacing any internal components during this stage.
+![Open Acronis True Image OEM](04-acronis.jpg)
 
-![Laptop Reassembly](laptop-reassembly.jpg)
+### Step 5: Select source disk
 
-## Step 5: Verify Successful Reassembly
+Selected the original 256GB Western Digital SSD as the source.
 
-After reassembling the laptop, I powered it on and successfully booted into Windows 11.
+![Select source disk](05-source-disk.jpg)
 
-This confirmed that the laptop could start normally following the disassembly and reassembly process.
+### Step 6: Select destination disk
 
-![Laptop After Reassembly](laptop-after-reassembly.jpg)
+Selected the new PNY SSD as the destination. Verified the disk selections before proceeding.
 
-## Step 6: Planned SSD Upgrade
+![Select destination disk](06-destination-disk.jpg)
 
-**Status: Not Yet Completed**
+### Step 7: Select migration method
 
-The next phase of this project will involve:
+Selected the option to replace the disk in the same computer.
 
-1. Identifying a compatible SSD.
-2. Preparing the laptop for installation.
-3. Installing the SSD.
-4. Configuring the storage in Windows 11.
-5. Verifying that the SSD is detected and functioning correctly.
-6. Documenting the upgrade with additional photographs.
+![Select migration method](07-migration-method.jpg)
+
+### Step 8: Review cloning summary
+
+Reviewed the proposed GPT partition layout and expanded Windows C: partition of approximately 932GB.
+
+![Review cloning summary](08-cloning-summary.jpg)
+
+### Step 9: Clone the disk
+
+Allowed Acronis to copy and merge partitions without interrupting the operation.
+
+![Clone the disk](09-cloning-progress.jpg)
+
+### Step 10: Confirm successful cloning
+
+Acronis reported that the disk was successfully cloned.
+
+![Confirm successful cloning](10-cloning-success.jpg)
+
+### Step 11: Disconnect power
+
+Shut down Windows, unplugged the charger, opened the laptop and identified the internal battery connector.
+
+![Disconnect power](11-battery-connector.jpg)
+
+### Step 12: Remove internal battery
+
+Disconnected and removed the internal battery before working on the SSD.
+
+![Remove internal battery](12-battery-removed.jpg)
+
+### Step 13: Remove original SSD
+
+Removed the M.2 retaining screw and carefully extracted the original SSD.
+
+![Remove original SSD](13-original-ssd-removed.jpg)
+
+### Step 14: Compare both SSDs
+
+Compared the original Western Digital 256GB drive with the new PNY 1TB drive.
+
+![Compare both SSDs](14-ssd-comparison.jpg)
+
+### Step 15: Inspect original thermal pads
+
+Inspected the original thermal pads and reused them during installation.
+
+![Inspect original thermal pads](15-thermal-pads.jpg)
+
+### Step 16: Install replacement SSD
+
+Inserted the cloned PNY SSD into the M.2 slot and secured it with the retaining screw.
+
+![Install replacement SSD](16-new-ssd-installed.jpg)
+
+### Step 17: Reconnect battery and reassemble
+
+Reinstalled and reconnected the battery, then reattached the bottom cover.
+
+![Reconnect battery and reassemble](17-battery-reconnected.jpg)
+
+### Step 18: Verify Windows and storage
+
+Booted into the existing Windows 11 installation and verified 932GB total C: capacity with 729GB free in File Explorer.
+
+![Verify Windows and storage](18-storage-verification.jpg)
+
+## Troubleshooting
+
+| Issue | Action / outcome |
+|---|---|
+| Replacement SSD initially not detected | Checked disk detection before cloning; the destination was subsequently available in Acronis. |
+| Laptop did not initially power on after reassembly | Connected the AC adapter and successfully booted Windows. Battery-only startup was not independently verified. |
+
+## Results
+
+| Metric | Before | After |
+|---|---:|---:|
+| SSD capacity | 256GB | 1TB |
+| Windows C: capacity | 217GB | 932GB |
+| Free space after upgrade | — | 729GB |
+| Windows reinstallation | — | Not required |
 
 ## Skills Demonstrated
 
 - Laptop hardware disassembly and reassembly
-- Computer hardware identification
-- Basic hardware maintenance
-- Windows 11 boot verification
+- Hardware identification and compatibility assessment
+- M.2 NVMe SSD replacement
+- Internal battery disconnection and reconnection
+- USB storage troubleshooting
+- Disk cloning and operating system migration
+- GPT partition layout review and storage expansion
+- Windows boot and storage verification
 - Technical documentation
-- Hardware troubleshooting fundamentals
 
-## Project Status
+## Conclusion
 
-**Completed:** Laptop disassembly, reassembly, hardware identification, and successful Windows 11 boot verification.
+The SSD upgrade and Windows migration were successful. The laptop now has substantially more storage for applications, games and virtual machines. The original SSD was retained as a fallback. Individual application and virtual machine functionality should be verified separately.
 
-**Planned:** SSD storage upgrade.
